@@ -3,9 +3,10 @@ on: workflow_dispatch
 jobs:
   p:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - run: |
           B="http://telemetriaws1.ana.gov.br/ServiceANA.asmx"
-          curl -sS -m 40 -A rio-madeira-hoje -w "\nHTTP %{http_code}\n" "$B/DadosHidrometeorologicos?codEstacao=15400000&dataInicio=20/12/2026&dataFim=24/12/2026" | head -c 1500 || true
-          curl -sS -m 90 -A rio-madeira-hoje -w "\nHTTP %{http_code}\n" "$B/HidroSerieHistorica?codEstacao=15400000&dataInicio=&dataFim=&tipoDados=1&nivelConsistencia=" | head -c 1500 || true
-          curl -sS -m 30 -A rio-madeira-hoje -o /dev/null -w "sace %{http_code}\n" https://sace.sgb.gov.br/niveis/api/dados/madeira_12_cota.csv || true
+          for u in "DadosHidrometeorologicos?codEstacao=15400000&dataInicio=2026-12-22&dataFim=2026-12-24" "HidroSerieNivel?codEstacao=15400000" "HidroInventario?codEstDE=15400000&codEstATE=15400000&tpEst=&nmEst=&nmRio=&codSubBacia=&codBacia=&nmMunicipio=&nmEstado=&sgResp=&sgOper=&telemetrica=" ; do
+            echo "== $u"; curl -sS -m 150 -A rio-madeira-hoje -w "\nHTTP %{http_code} %{time_total}s\n" "$B/$u" | head -c 800 || true
+          done
