@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rio Madeira hoje · nível em Porto Velho</title>
+<meta name="description" content="Nível do rio Madeira em Porto Velho (RO) com cotas oficiais de atenção e alerta, comparação com a cheia de 2014 e as mínimas de 2023 e 2024, e previsão de 1 a 7 dias.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rio Madeira hoje · nível em Porto Velho">
+<meta property="og:description" content="Nível atual, situação (normal, atenção ou alerta) e previsão de 1 a 7 dias, a partir dos dados do SGB/ANA.">
+<meta property="og:image" content="https://gabcrrstt.github.io/rio-madeira-hoje/cover.png">
+<meta property="og:url" content="https://gabcrrstt.github.io/rio-madeira-hoje/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rio Madeira hoje · nível em Porto Velho">
+<meta name="twitter:description" content="Nível atual, situação e previsão de 1 a 7 dias, a partir dos dados do SGB/ANA.">
+<meta name="twitter:image" content="https://gabcrrstt.github.io/rio-madeira-hoje/cover.png">
+<meta name="theme-color" content="#070b16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070b16'/%3E%3Cpath d='M4 20c4-6 7 6 12 0s8 6 12 0' stroke='%232dd4bf' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Sora:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Porto Velho · RO · estação ANA 15400000</p>
+    <h1>Rio Madeira hoje</h1>
+  </header>
+
+  <section id="hero" class="card hero" aria-live="polite">
+    <p class="loading">Carregando…</p>
+  </section>
+
+  <section class="card">
+    <h2>Onde o rio está</h2>
+    <div id="ruler"></div>
+    <p class="note">Cotas de atenção, alerta e inundação: SACE/SGB. Marcos históricos com fonte nos links abaixo da régua.</p>
+    <ul id="refs" class="refs"></ul>
+  </section>
+
+  <section class="card">
+    <h2>Histórico recente e previsão</h2>
+    <div id="chart" role="img" aria-label="Gráfico do nível do rio Madeira em Porto Velho com a previsão dos próximos 7 dias"></div>
+    <p class="note" id="chart-note"></p>
+  </section>
+
+  <section class="card">
+    <h2>Próximos 7 dias</h2>
+    <div class="table-wrap"><table id="forecast"></table></div>
+    <p class="note">O erro típico é o erro médio absoluto (MAE) medido no teste, em centímetros. Não é um intervalo de confiança.</p>
+  </section>
+
+  <section class="card">
+    <h2>A montante agora</h2>
+    <div class="table-wrap"><table id="upstream"></table></div>
+    <p class="note">A água que passa por essas estações chega a Porto Velho em alguns dias. O modelo usa essas leituras.</p>
+  </section>
+
+  <section class="card">
+    <h2>Quão bom é o modelo?</h2>
+    <p id="eval-text"></p>
+    <div class="table-wrap"><table id="eval"></table></div>
+    <p class="note" id="eval-note"></p>
+  </section>
+
+  <section class="card small">
+    <h2>Fontes e avisos</h2>
+    <ul>
+      <li>Níveis: <a href="https://sace.sgb.gov.br/niveis/estacoes_mapa.php?bacia=madeira">SACE – Serviço Geológico do Brasil (SGB)</a>, rede hidrometeorológica da <a href="https://www.gov.br/ana/pt-br/sala-de-situacao/rio-madeira">ANA</a>. Horários de Porto Velho (UTC−4).</li>
+      <li>Cotas de referência de Porto Velho: <a href="https://sace.sgb.gov.br/niveis/relatorio.php?bacia=madeira&amp;pm=12&amp;s=10">relatório da estação no SACE</a>. O SGB/ANA não publica cota oficial de estiagem para Porto Velho, por isso as mínimas aparecem só como referência histórica.</li>
+      <li>Este site é independente e <strong>não substitui</strong> os boletins do SGB nem os avisos da Defesa Civil. Em risco, siga os órgãos oficiais.</li>
+      <li>Código aberto (MIT): <a href="https://github.com/gabcrrstt/rio-madeira-hoje">gabcrrstt/rio-madeira-hoje</a>. Feito por <a href="https://gabcrrstt.github.io/">Gabrielly Cristine</a>.</li>
+    </ul>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
