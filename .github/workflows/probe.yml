@@ -1,0 +1,11 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          B="http://telemetriaws1.ana.gov.br/ServiceANA.asmx"
+          curl -sS -m 40 -A rio-madeira-hoje -w "\nHTTP %{http_code}\n" "$B/DadosHidrometeorologicos?codEstacao=15400000&dataInicio=20/12/2026&dataFim=24/12/2026" | head -c 1500 || true
+          curl -sS -m 90 -A rio-madeira-hoje -w "\nHTTP %{http_code}\n" "$B/HidroSerieHistorica?codEstacao=15400000&dataInicio=&dataFim=&tipoDados=1&nivelConsistencia=" | head -c 1500 || true
+          curl -sS -m 30 -A rio-madeira-hoje -o /dev/null -w "sace %{http_code}\n" https://sace.sgb.gov.br/niveis/api/dados/madeira_12_cota.csv || true
